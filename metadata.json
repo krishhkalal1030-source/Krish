@@ -1,0 +1,6 @@
+{
+  "name": "Krishh",
+  "description": "A voice and text suit-AI assistant with a glowing reactor core, interactive 3D digital suit lab, system diagnostics HUD, mission control, timers, and Gemini-powered web search and photo vision.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

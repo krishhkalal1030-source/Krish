@@ -1,0 +1,157 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --suit-accent: #20cfff;
+    --suit-cyan: #19f2e6;
+    --suit-line: rgba(25, 242, 230, 0.28);
+    --suit-bg: #000000;
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: "Chakra Petch", system-ui, sans-serif;
+    background-color: #000000;
+    background-image:
+      linear-gradient(rgba(25, 242, 230, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(25, 242, 230, 0.04) 1px, transparent 1px),
+      radial-gradient(60% 45% at 50% 35%, rgba(0, 90, 190, 0.22), transparent);
+    background-size: 32px 32px, 32px 32px, 100% 100%;
+    color: #e8f6ff;
+  }
+}
+
+.font-display {
+  font-family: "Orbitron", system-ui, sans-serif;
+}
+
+@keyframes reactorSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes reactorSpinReverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes reactorGlow {
+  50% {
+    opacity: 0.62;
+  }
+}
+
+@keyframes earthRotate {
+  to {
+    background-position-x: -100px;
+  }
+}
+
+@keyframes scanSweep {
+  0% {
+    transform: translateY(0);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(236px);
+    opacity: 0.1;
+  }
+}
+
+.reactor-ring-outer {
+  animation: reactorSpin 6s linear infinite;
+}
+
+.reactor-ring-inner {
+  animation: reactorSpinReverse 3.5s linear infinite;
+}
+
+.reactor-ring-outer-fast {
+  animation: reactorSpin 1.4s linear infinite;
+}
+
+.reactor-ring-inner-fast {
+  animation: reactorSpinReverse 0.95s linear infinite;
+}
+
+.reactor-core-pulse {
+  animation: reactorGlow 1.1s ease-in-out infinite;
+}
+
+.earth-globe {
+  background:
+    radial-gradient(ellipse 22px 30px at 28px 38px, rgba(25, 242, 230, 0.65) 0 98%, transparent),
+    radial-gradient(ellipse 18px 14px at 70px 62px, rgba(25, 242, 230, 0.6) 0 98%, transparent),
+    radial-gradient(ellipse 12px 20px at 55px 22px, rgba(25, 242, 230, 0.5) 0 98%, transparent),
+    #052a33;
+  background-size: 100px 100px;
+  animation: earthRotate 14s linear infinite;
+  box-shadow: 0 0 16px rgba(25, 242, 230, 0.22);
+}
+
+.earth-globe::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  box-shadow:
+    inset -16px -10px 26px rgba(0, 0, 0, 0.85),
+    inset 5px 4px 12px rgba(25, 242, 230, 0.25);
+}
+
+.radar-scope {
+  background: repeating-radial-gradient(
+    circle,
+    transparent 0 16px,
+    rgba(25, 242, 230, 0.28) 16px 17px
+  );
+  box-shadow: 0 0 16px rgba(25, 242, 230, 0.22);
+}
+
+.radar-scope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: conic-gradient(rgba(25, 242, 230, 0.55), transparent 28%);
+  animation: reactorSpin 3s linear infinite;
+}
+
+.radar-scope::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 25% 30%, #19f2e6 2px, transparent 3px),
+    radial-gradient(circle at 70% 24%, #19f2e6 2px, transparent 3px),
+    radial-gradient(circle at 62% 66%, #19f2e6 2px, transparent 3px),
+    radial-gradient(circle at 30% 72%, #19f2e6 2px, transparent 3px);
+}
+
+.suit-scan-line {
+  animation: scanSweep 1.6s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reactor-ring-outer,
+  .reactor-ring-inner,
+  .reactor-ring-outer-fast,
+  .reactor-ring-inner-fast,
+  .reactor-core-pulse,
+  .earth-globe,
+  .radar-scope::before,
+  .suit-scan-line {
+    animation: none !important;
+  }
+}
